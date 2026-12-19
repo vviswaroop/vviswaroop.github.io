@@ -5,7 +5,7 @@ export async function GET(context) {
   const blog = (await getCollection('blog')).sort((a,b)=>b.data.date.valueOf()-a.data.date.valueOf());
   return rss({
     title: 'Viswaroop Vadlamudi — Systems & notes',
-    description: 'Notes on platforms, identity, books, and learning along the way.',
+    description: 'Notes on technical decisions, real systems, leadership, and books.',
     site: context.site || 'https://viswaroop.dev',
     items: blog.map((post) => ({
       title: post.data.title,
