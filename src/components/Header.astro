@@ -6,7 +6,7 @@ const current = (url: string) => path.startsWith(url) || (url === '/blog/' && pa
 <header class="site-head">
   <div class="wrap">
     <a class="name" href="/" aria-current={path === '/' ? 'page' : undefined}>
-      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 29V19L16 11V3M25 29V19L16 11" fill="none" stroke="currentColor" stroke-width="5"/></svg>
+      <i aria-hidden="true"></i>
       Viswaroop Vadlamudi
     </a>
     <nav aria-label="Main">{links.map(([name, url]) => <a href={url} aria-current={current(url) ? 'page' : undefined}>{name}</a>)}</nav>

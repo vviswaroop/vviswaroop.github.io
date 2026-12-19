@@ -1,6 +1,6 @@
 # viswaroop.dev
 
-Personal site and writing archive, built with Astro and Tailwind CSS. The design borrows from road signage: each piece of work is shown as a fork, with the route taken and the one left behind.
+Personal site and writing archive, built with Astro and Tailwind CSS. The layout is quiet and text-led, with one animated WebGL artwork on the homepage (`src/lib/silk.ts`).
 
 ## Local development
 

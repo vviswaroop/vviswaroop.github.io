@@ -19,7 +19,7 @@ export const decisions: Decision[] = [
     id: 'identity',
     question: 'Keep managed identity, or own it?',
     context: 'B2B multi-tenancy, enterprise SSO, and fine-grained permissions were pushing beyond the existing managed identity setup.',
-    options: ['Stay on AWS Cognito', 'Move to ORY, and keep login, tokens, and permissions separate'],
+    options: ['Keep AWS Cognito', 'Own it with ORY, keeping login, tokens, and permissions separate'],
     taken: 1,
     contribution: 'I led the architecture and migration from AWS Cognito to ORY, separating authentication, OAuth2 token flows, and relationship-based authorization.',
     principle: 'Make each boundary explicit, with clear ownership for the teams integrating with it.',

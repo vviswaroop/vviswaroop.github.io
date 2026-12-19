@@ -1,0 +1,9 @@
+---
+interface Props { options: [string, string]; taken: 0 | 1 | null }
+const { options, taken } = Astro.props;
+---
+<dl class:list={['choice', { open: taken === null }]}>
+  {taken === null
+    ? options.map((option, i) => <div><dt>{i === 0 ? 'Could be' : 'Or'}</dt><dd>{option}</dd></div>)
+    : <><div class="chosen"><dt>Chose</dt><dd>{options[taken]}</dd></div><div><dt>Over</dt><dd>{options[1 - taken]}</dd></div></>}
+</dl>

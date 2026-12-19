@@ -1,6 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Fork from '../components/Fork.astro';
+import Choice from '../components/Choice.astro';
 import SystemPlate from '../components/SystemPlate.astro';
 import AgentSandboxDemo from '../components/AgentSandboxDemo.astro';
 import { decisions } from '../data/decisions';
@@ -14,7 +14,7 @@ import { decisions } from '../data/decisions';
     <article class="case" id={d.id}>
       <div class="wrap">
         <h2>{d.question}</h2>
-        <Fork options={d.options} taken={d.taken}/>
+        <Choice options={d.options} taken={d.taken}/>
         {d.taken === null ? (
           <>
             <div class="case-text open"><p>{d.contribution}</p><p class="principle">{d.principle}</p></div>

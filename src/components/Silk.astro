@@ -1,0 +1,9 @@
+---
+// A slow, silk-like field of color. Decorative: falls back to a CSS gradient without WebGL.
+---
+<div class="silk" aria-hidden="true"><canvas></canvas></div>
+<script>
+import { mountSilk } from '../lib/silk';
+const canvas = document.querySelector<HTMLCanvasElement>('.silk canvas');
+if (canvas) mountSilk(canvas);
+</script>

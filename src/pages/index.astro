@@ -1,49 +1,39 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Fork from '../components/Fork.astro';
+import Silk from '../components/Silk.astro';
 import PostCard from '../components/PostCard.astro';
 import { decisions } from '../data/decisions';
 import { getPosts } from '../lib/posts';
 const posts = (await getPosts()).slice(0, 4);
 ---
 <Layout title="Home">
-  <section class="hero">
-    <div class="wrap">
-      <h1>I take on problems that cross team boundaries, and turn them into decisions teams can own.</h1>
-      <p>I’m Viswaroop, a staff engineer. The problems change. The job is to find what’s really in the way, make the tradeoffs clear, and choose a direction people can work with.</p>
-    </div>
-    <svg class="hero-road" viewBox="0 0 1440 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <g fill="none" stroke="currentColor" stroke-width="26">
-        <g class="road-passed"><path d="M690 150L790 50H918"/><path d="M930 22V78"/></g>
-        <path class="road-main" pathLength="1" d="M-900 150H2340"/>
-      </g>
-    </svg>
+  <section class="wrap intro">
+    <h1>I’m Viswaroop, a staff engineer. <span>I take on problems that cross team boundaries, and turn them into decisions teams can own.</span></h1>
+  </section>
+  <Silk/>
+
+  <section class="wrap split" aria-labelledby="work-title">
+    <h2 id="work-title">Work</h2>
+    <ul class="work-list">
+      {decisions.map((d) => (
+        <li><a href={`/work/#${d.id}`}>
+          <h3>{d.question}</h3>
+          <p>{d.taken === null ? 'An open question I’m still working through.' : `${d.options[d.taken]}.`}</p>
+        </a></li>
+      ))}
+    </ul>
   </section>
 
-  <section class="wrap decisions" aria-labelledby="decisions-title">
-    <h2 id="decisions-title" class="section-title">Roads taken, and not</h2>
-    {decisions.map((d) => (
-      <article class="decision">
-        <div>
-          <h3><a href={`/work/#${d.id}`}>{d.question}</a></h3>
-          <p>{d.context}</p>
-        </div>
-        <Fork options={d.options} taken={d.taken}/>
-      </article>
-    ))}
-    <a class="button" href="/work/">See how each one was made</a>
+  <section class="wrap split" aria-labelledby="writing-title">
+    <h2 id="writing-title">Writing</h2>
+    <div>{posts.map((post) => <PostCard post={post}/>)}<p class="more"><a href="/blog/">All writing</a></p></div>
   </section>
 
-  <section class="wrap home-writing" aria-labelledby="writing-title">
-    <h2 id="writing-title" class="section-title">Recent writing</h2>
-    <div>{posts.map((post) => <PostCard post={post}/>)}<a class="button quiet" href="/blog/">All writing</a></div>
-  </section>
-
-  <section class="wrap home-about" aria-labelledby="about-title">
-    <h2 id="about-title" class="section-title">Off the clock</h2>
-    <div>
-      <p>I read to change how I work, not to finish books. In 2025 I tracked what I applied, from taking ownership during incidents to creating a calmer home. On the list now is Tanya Reilly’s <em>The Staff Engineer’s Path</em>.</p>
-      <p class="link-row"><a href="/blog/2026-01-05-books-i-read-in-2025/">What I read in 2025</a><a href="/blog/2026-01-06-books-to-read-in-2026/">The 2026 list</a><a href="/about/">More about me</a></p>
+  <section class="wrap split" aria-labelledby="reading-title">
+    <h2 id="reading-title">Reading</h2>
+    <div class="reading">
+      <p>I read to change how I work. <em>Extreme Ownership</em> reshaped how I run incident reviews. <em>The Staff Engineer’s Path</em> is on my list for influencing across teams, and <em>Brain Rules</em> for respecting the limits of attention.</p>
+      <p class="more"><a href="/blog/2026-01-05-books-i-read-in-2025/">What I read in 2025</a><a href="/blog/2026-01-06-books-to-read-in-2026/">The 2026 list</a></p>
     </div>
   </section>
 </Layout>

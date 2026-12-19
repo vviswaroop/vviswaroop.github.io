@@ -1,6 +1,6 @@
 ---
-import '@fontsource-variable/overpass/wght.css';
-import '@fontsource-variable/overpass/wght-italic.css';
+import '@fontsource-variable/hanken-grotesk/wght.css';
+import '@fontsource-variable/hanken-grotesk/wght-italic.css';
 import '@fontsource-variable/overpass-mono/wght.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
@@ -22,15 +22,14 @@ const fullTitle = isHome ? 'Viswaroop Vadlamudi, staff engineer' : `${title} | V
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="description" content={description}/>
-  {isHome
-    ? <meta name="theme-color" content="#ffd21f"/>
-    : <><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"/><meta name="theme-color" content="#16181b" media="(prefers-color-scheme: dark)"/></>}
+  <meta name="theme-color" content="#fcfcfe" media="(prefers-color-scheme: light)"/>
+  <meta name="theme-color" content="#101019" media="(prefers-color-scheme: dark)"/>
   <title>{fullTitle}</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
   <link rel="alternate" type="application/rss+xml" title="Viswaroop’s writing" href="/rss.xml"/>
   <SEO title={isHome ? fullTitle : title} description={description} image={image} article={article} publishDate={publishDate} author={author}/>
 </head>
-<body class:list={{ home: isHome }}>
+<body>
   <a href="#main" class="skip-link">Skip to content</a>
   <Header/>
   <main id="main"><slot/></main>
