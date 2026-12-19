@@ -1,5 +1,6 @@
 ---
 title: "Ingress vs Gateway API on GKE: What Actually Changes in Production"
+description: "Gateway API isn’t a drop-in replacement. It changes who owns what, and that’s the reason to consider it."
 date: 2026-01-11
 tags: [developer, kubernetes, gke, ingress, gateway-api, networking, platform]
 ---

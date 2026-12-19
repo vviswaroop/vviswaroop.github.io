@@ -20,7 +20,7 @@ npm run preview
 
 - `src/data/decisions.ts`: the decisions shown on the homepage and the work page. Set `taken` to `null` for an open question.
 - `src/content/blog/`: Markdown posts. A `description` in the front matter appears in post lists and link previews.
-- `src/pages/`: home, work, writing, about, now, consulting, and 404.
+- `src/pages/`: home, work, writing, about, now, and 404.
 - `src/lib/posts.ts`: post sorting, dates, reading time, topics, and related posts.
 - `src/styles/global.css`: colors, type, and layout, including dark mode.
 - `public/og.png`: the default image for shared links.

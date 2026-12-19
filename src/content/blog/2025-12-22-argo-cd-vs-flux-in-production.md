@@ -1,5 +1,6 @@
 ---
 title: "Argo CD vs Flux in Production: Insights from Running Both at Scale"
+description: "Both tools implement GitOps correctly. The better question is which failure modes fit the way your teams run production."
 date: 2025-12-22
 tags: ["Platform"]
 ---

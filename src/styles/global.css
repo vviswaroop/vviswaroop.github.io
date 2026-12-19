@@ -106,8 +106,6 @@ main .tags a[aria-current] { background: var(--ink); color: var(--bg); border-co
 .entry p { margin-bottom: 16px; }
 .entry ul, .case details ul { list-style: square; padding-left: 22px; margin: 0 0 24px; }
 .entry li, .case details li { padding: 3px 0; }
-.entry.sign { margin-top: 24px; padding: 44px; border: 0; border-radius: 20px; background: var(--panel); }
-.entry.sign p:last-child { margin: 0; }
 
 /* Work */
 .case { padding: 80px 0; border-top: 1px solid var(--rule); }
@@ -217,7 +215,6 @@ main .tags a[aria-current] { background: var(--ink); color: var(--bg); border-co
   .choice dd { font-size: 19px; }
   .page-head { padding-block: 44px; }
   .page-head > p:not(.post-meta) { font-size: 19px; }
-  .entry.sign { padding: 28px 22px; }
   .case { padding: 60px 0; }
   .system-plate { padding: 20px 16px; }
   .system-plate svg { display: none; }

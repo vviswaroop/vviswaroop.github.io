@@ -1,6 +1,6 @@
 ---
 const path = Astro.url.pathname;
-const links = [['Work', '/work/'], ['Writing', '/blog/'], ['About', '/about/'], ['Now', '/now/'], ['Consulting', '/services/']];
+const links = [['Work', '/work/'], ['Writing', '/blog/'], ['About', '/about/'], ['Now', '/now/']];
 const current = (url: string) => path.startsWith(url) || (url === '/blog/' && path.startsWith('/tags/'));
 ---
 <header class="site-head">

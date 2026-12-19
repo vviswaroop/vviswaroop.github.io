@@ -11,12 +11,6 @@
   - **Review gates that slowed teams down**: Embedded policy checks in CI, and co-owned SLOs and incident runbooks with product teams.
 - **Currently exploring**: How AI agents should act on behalf of people, with scoped identity and isolated execution. This is exploration, not production work.
 
-## Consulting & Services
-Viswaroop is available to help teams with:
-1. **Risky migrations**, including identity platform migration.
-2. **Unclear ownership and delivery friction** as teams grow, including GitOps and multi-tenant platform design.
-3. **Agent architecture review**: what an agent may do on a user's behalf, and where its authority stops.
-
 ## Recent Deep Dives (Raw Content)
 Articles are available as HTML at the following URLs:
 - [Why AI Agents Will Break Your Identity Platform](https://viswaroop.dev/blog/2026-03-28-why-ai-agents-will-break-your-identity-platform)

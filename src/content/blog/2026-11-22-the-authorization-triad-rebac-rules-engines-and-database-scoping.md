@@ -236,9 +236,3 @@ Each tier does only what it's good at—and none of them would survive doing the
 4. **Treat database scoping as a first-class tier.** Use compiled query filters or RLS for bulk reads, and use ReBAC/ABAC engines for point reads and state mutations.
 5. **Coarse scopes may over-include, never under-include.** Post-check the page, not the table.
 6. **Design for revocation latency.** Consistency tokens on writes, event-driven cache invalidation, and a test for *"access removed → gone within seconds."*
-
----
-
-<p class="mt-8 border-t border-[var(--line)] pt-6 text-sm text-[var(--muted)]">
-  Designing authorization for a multi-tenant product, or migrating off a role column? I help teams untangle exactly this. <a href="/services/" class="text-link">Get in touch <span aria-hidden="true">→</span></a>
-</p>

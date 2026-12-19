@@ -1,5 +1,6 @@
 ---
 title: "The AI Coding Stack Is Splitting: IDE-Native vs CLI-First"
+description: "How to choose between AI assistants in the editor and agents in the terminal, based on how your team works and debugs."
 date: 2025-12-23
 tags: ["AI"]
 ---
@@ -73,4 +74,4 @@ Choose based on how you actually operate:
 - If you need guardrails, onboarding speed, and UI-driven refactors: lean IDE-native.
 - If you need reproducibility, multi-repo reach, and incident-ready transcripts: lean CLI-first.
 
-The “best” stack is the one that matches your operational reality, not the demo. Tagging this under developer because the real work is aligning tools with how engineers build, debug, and recover in production.
+The “best” stack is the one that matches your operational reality, not the demo. The real work is aligning tools with how engineers build, debug, and recover in production.

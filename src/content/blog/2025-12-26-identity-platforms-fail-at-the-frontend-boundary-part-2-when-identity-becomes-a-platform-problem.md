@@ -1,5 +1,6 @@
 ---
 title: "Identity Platforms Fail at the Frontend Boundary (Part 2: When Identity Becomes a Platform Problem)"
+description: "What changes when identity stops belonging to one app, and what it costs to own it."
 date: 2025-12-26
 tags: ["Identity", "Platform", "AI"]
 ---
@@ -108,5 +109,3 @@ Owning identity infrastructure comes with real costs: operational responsibility
 ## Closing: identity is a long-term decision
 
 Identity decisions are among the hardest to reverse. Frontend issues expose the cracks first, but the real failures happen deeper — where tenant models, authorization semantics, and platform assumptions collide.
-
-In the next post, I will step back from the deep dive and summarize the platform-level lessons from this journey: what worked, what did not, and what platform teams on AWS should consider when identity becomes shared infrastructure.

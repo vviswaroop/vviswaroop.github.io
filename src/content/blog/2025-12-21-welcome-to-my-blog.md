@@ -1,5 +1,6 @@
 ---
 title: "Welcome — Blog is live"
+description: "The first post on this site."
 date: 2025-12-21
 tags: [announcement]
 ---

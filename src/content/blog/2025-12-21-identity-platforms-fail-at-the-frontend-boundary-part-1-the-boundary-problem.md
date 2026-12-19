@@ -1,5 +1,6 @@
 ---
 title: "Identity Platforms Fail at the Frontend Boundary (Part 1: The Boundary Problem)"
+description: "Why a correct identity backend still fails users, and how to make the contract between platform and apps explicit."
 date: 2025-12-21
 tags: ["Identity", "Platform", "AI"]
 ---
@@ -8,7 +9,7 @@ tags: ["Identity", "Platform", "AI"]
 
 <p class="lead">I learned this while building an identity platform: the backend was correct, but users still hit inconsistent authentication behavior. The root cause? Small, browser-facing details at the platform–app boundary — cookie scope, redirect order, refresh timing, and how failure is surfaced to users.</p>
 
-This post is Part 1: the problem. Part 2 will cover ownership, practical patterns, and how open-source identity platforms change the calculus.
+This post is Part 1: the problem. [Part 2](/blog/2025-12-26-identity-platforms-fail-at-the-frontend-boundary-part-2-when-identity-becomes-a-platform-problem/) covers what happens when identity becomes shared infrastructure.
 
 ---
 
@@ -87,10 +88,6 @@ You only notice the problem after it's already embedded across the org.
 4. **Define failure UX.** Provide canonical error UX and example states for apps to adopt.
 5. **Observe the flows.** Trace redirect hops and token refreshes in telemetry so you can see where users get stuck.
 
-## Looking ahead — Part 2
+## Where this goes next
 
-Part 2 will explore how open-source identity platforms (e.g., ORY, Keycloak) change ownership and failure modes, and what that means for platform teams that operate self-hosted identity.
-
----
-
-_I design and operate identity-aware cloud platforms focused on Kubernetes, security, and operability at enterprise scale. If you'd like a Part 2 outline or a short checklist your platform team can adopt, tell me and I'll add it._
+The browser is where the problem shows up first, not where it starts. [Part 2](/blog/2025-12-26-identity-platforms-fail-at-the-frontend-boundary-part-2-when-identity-becomes-a-platform-problem/) looks at the deeper cause: what changes when identity stops belonging to one app.

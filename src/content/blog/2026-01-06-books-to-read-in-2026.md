@@ -1,5 +1,6 @@
 ---
 title: "Books I Plan to Read in 2026"
+description: "A focused reading plan, tied to the problems I want to solve this year."
 date: 2026-01-06
 tags: ["Books"]
 ---

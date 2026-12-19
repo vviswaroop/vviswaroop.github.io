@@ -55,43 +55,6 @@ const articleSchema = article ? {
   ...(publishDate && { "datePublished": publishDate.toISOString() })
 } : null;
 
-const serviceSchema = {
-  "@context": "https://schema.org",
-  "@type": "Service",
-  "serviceType": "Consulting",
-  "provider": {
-    "@type": "Person",
-    "name": "Viswaroop Vadlamudi"
-  },
-  "areaServed": "Worldwide",
-  "hasOfferCatalog": {
-    "@type": "OfferCatalog",
-    "name": "Technical Consulting",
-    "itemListElement": [
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Agent Architecture Review"
-        }
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Identity Platform Migration"
-        }
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Platform and Delivery Advice"
-        }
-      }
-    ]
-  }
-};
 ---
 
 <link rel="canonical" href={canonicalURL} />
@@ -113,4 +76,3 @@ const serviceSchema = {
 <!-- GEO / Agentic SEO Schema.org JSON-LD -->
 <script type="application/ld+json" set:html={JSON.stringify(baseSchema)} />
 {articleSchema && <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />}
-{Astro.url.pathname.startsWith("/services") && <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />}
