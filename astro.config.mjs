@@ -7,8 +7,11 @@ import sitemap from '@astrojs/sitemap';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://viswaroop.dev',
-  // The old consulting page. Keep any existing links working.
-  redirects: { '/services': '/about/' },
+  // Pages that were removed. Keep any existing links working.
+  redirects: {
+    '/services': '/about/',
+    '/blog/2025-12-21-welcome-to-my-blog': '/blog/',
+  },
   vite: {
     plugins: [tailwindcss()]
   },
