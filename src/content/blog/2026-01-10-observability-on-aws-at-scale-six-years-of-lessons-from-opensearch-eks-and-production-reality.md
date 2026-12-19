@@ -1,5 +1,6 @@
 ---
 title: "Observability on AWS at Scale: Six Years of Lessons from OpenSearch, EKS, and Production Reality"
+description: "What held up, what broke, and what I’d do differently after six years of running observability in production."
 date: 2026-01-10
 tags: ["Observability"]
 ---

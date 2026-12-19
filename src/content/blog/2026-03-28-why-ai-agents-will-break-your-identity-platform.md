@@ -1,5 +1,6 @@
 ---
 title: "Why AI Agents Will Break Your Identity Platform"
+description: "Identity systems assume a person at a keyboard. Here’s what breaks when an agent acts for them, and what to do about it."
 date: 2026-03-28
 tags: [ai, identity, platform, oauth2, infrastructure, orchestration]
 ---
@@ -10,7 +11,7 @@ tags: [ai, identity, platform, oauth2, infrastructure, orchestration]
 
 But the industry just pivoted. The rise of Agentic AI—tools like OpenDevin, Cursor, Open Claw, and autonomous n8n workflows—means that software is now acting *as* the user, asynchronously, for hours at a time. The human has left the keyboard, but the system is still running.
 
-Most enterprise Identity and Access Management (IAM) platforms, including managed giants like AWS Cognito, are conceptually blind to this shift. Here is why autonomous agents will break your identity architecture, and how platform engineers must respond.
+Most enterprise Identity and Access Management (IAM) platforms, including managed giants like AWS Cognito, are conceptually blind to this shift. Here is why autonomous agents will break your identity architecture, and what to do about it.
 
 ## The Flawed "Human-in-the-Loop" Assumption
 
@@ -54,4 +55,4 @@ Identity is only half the battle. If your autonomous coding agent pulls down unt
 
 Autonomous workflows are not going to slow down. The companies that succeed won't just be the ones building the smartest agents; they will be the ones that build the secure, scalable, and resilient platforms required to host them in production.
 
-If you are a platform engineer, your mandate just expanded. The boundary has shifted from the frontend authentication wall to the orchestration sandbox. It's time to build the guardrails that make autonomous AI safe for the enterprise.
+If you own any part of these systems, your mandate just expanded. The boundary has shifted from the frontend authentication wall to the orchestration sandbox. It's time to build the guardrails that make autonomous AI safe for the enterprise.

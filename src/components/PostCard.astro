@@ -1,6 +1,12 @@
 ---
-interface Props {title:string;date:Date;url:string;tags?:string[];readingTime?:string;featured?:boolean}
-const {title,date,url,tags=[],readingTime}=Astro.props;
-const formatted=new Intl.DateTimeFormat('en-US',{month:'short',day:'2-digit',year:'numeric',timeZone:'UTC'}).format(date);
+import { formatDate, postUrl, readingTime, type Post } from '../lib/posts';
+interface Props { post: Post; heading?: 'h2' | 'h3' }
+const { post, heading: Heading = 'h3' } = Astro.props;
 ---
-<a class="writing-row" href={url}><time datetime={date.toISOString()}>{formatted}</time><div><h3>{title}</h3><p class="meta">{tags.slice(0,3).join(' / ')}{readingTime ? ` · ${readingTime}` : ''}</p></div><span class="arrow" aria-hidden="true">↗</span></a>
+<article class="post-row">
+  <div>
+    <Heading><a href={postUrl(post)}>{post.data.title}</a></Heading>
+    {post.data.description && <p>{post.data.description}</p>}
+  </div>
+  <p class="post-meta"><time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time><span>{readingTime(post)}</span></p>
+</article>

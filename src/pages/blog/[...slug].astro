@@ -1,18 +1,35 @@
 ---
-import {getCollection} from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
+import PostCard from '../../components/PostCard.astro';
 import Newsletter from '../../components/Newsletter.astro';
-export async function getStaticPaths(){return (await getCollection('blog')).map(post=>({params:{slug:post.slug},props:{post}}))}
-const {post}=Astro.props;
-const {Content,headings}=await post.render();
-const toc=headings.filter(h=>h.depth>1&&h.depth<=3);
-const readingTime=Math.ceil(post.body.trim().split(/\s+/).length/200);
-const formattedDate=new Intl.DateTimeFormat('en-US',{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'}).format(post.data.date);
+import { formatDate, getPosts, readingTime, relatedPosts, tagLabel } from '../../lib/posts';
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.slug }, props: { post, related: relatedPosts(post, posts) } }));
+}
+const { post, related } = Astro.props;
+const { Content, headings } = await post.render();
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 ---
-<Layout title={post.data.title} description={post.data.description||`${post.data.title} — notes by ${post.data.author}.`} article={true} publishDate={post.data.date} author={post.data.author}>
-<header class="page-heading"><a href="/blog/" class="eyebrow blue">← Back to the notebook</a><h1 style="max-width:960px;font-size:clamp(38px,5vw,62px)">{post.data.title}</h1><div class="article-meta"><time datetime={post.data.date.toISOString()}>{formattedDate}</time><span>{readingTime} min read</span><span>{post.data.author}</span></div></header>
-<div class="page-body"><div class="tags">{post.data.tags.map((tag:string)=><a class="tag" href={`/tags/${tag.toLowerCase()}/`}>{tag}</a>)}</div>
-<div class="article-layout"><article><div class="prose"><Content/></div><Newsletter/><footer class="article-footer"><a href="/blog/">← All writing</a><a href={`https://github.com/vviswaroop/vviswaroop.github.io/blob/main/src/content/blog/${post.id}`}>Suggest an edit on GitHub ↗</a></footer></article>
-{toc.length>0&&<aside class="article-toc"><details open><summary class="eyebrow muted">In this note</summary><nav aria-label="On this page"><ul>{toc.map(h=><li class={h.depth===3?'nested':''}><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul></nav></details></aside>}
-</div></div>
+<Layout title={post.data.title} description={post.data.description || `${post.data.title}, by ${post.data.author}.`} article publishDate={post.data.date} author={post.data.author}>
+  <header class="wrap page-head post-head">
+    <h1>{post.data.title}</h1>
+    <p class="post-meta"><time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, 'long')}</time><span>{readingTime(post)}</span></p>
+  </header>
+  <div class:list={['wrap', { 'with-aside': toc.length > 0 }, 'post-body']}>
+    {toc.length > 0 && (
+      <details class="toc-small"><summary>In this post</summary><ul>{toc.map((h) => <li class:list={{ nested: h.depth === 3 }}><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul></details>
+    )}
+    <article class="prose"><Content/></article>
+    {toc.length > 0 && (
+      <aside class="toc"><nav aria-label="In this post"><h2>In this post</h2><ul>{toc.map((h) => <li class:list={{ nested: h.depth === 3 }}><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul></nav></aside>
+    )}
+  </div>
+  <div class="wrap post-end">
+    <nav class="tags" aria-label="Topics for this post">{post.data.tags.map((tag) => <a href={`/tags/${tag.toLowerCase()}/`}>{tagLabel(tag)}</a>)}</nav>
+    <h2 class="section-title">Read next</h2>
+    <div>{related.map((p) => <PostCard post={p}/>)}</div>
+    <Newsletter/>
+    <p><a href={`https://github.com/vviswaroop/vviswaroop.github.io/blob/main/src/content/blog/${post.id}`}>Suggest an edit on GitHub</a></p>
+  </div>
 </Layout>

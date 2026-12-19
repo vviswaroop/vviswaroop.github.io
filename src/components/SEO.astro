@@ -32,12 +32,13 @@ const baseSchema = {
     "https://linkedin.com/in/viswaroopvadlamudi"
   ],
   "knowsAbout": [
-    "Agentic AI",
-    "Identity Platforms",
+    "Technical Leadership",
+    "Software Architecture",
+    "System Migrations",
+    "Reliability",
+    "Identity and Authorization",
     "Kubernetes",
-    "Platform Engineering",
-    "Zanzibar Authorization",
-    "LLM Sandboxing"
+    "AI Agents"
   ]
 };
 
@@ -54,36 +55,6 @@ const articleSchema = article ? {
   ...(publishDate && { "datePublished": publishDate.toISOString() })
 } : null;
 
-const serviceSchema = {
-  "@context": "https://schema.org",
-  "@type": "Service",
-  "serviceType": "Consulting",
-  "provider": {
-    "@type": "Person",
-    "name": "Viswaroop Vadlamudi"
-  },
-  "areaServed": "Worldwide",
-  "hasOfferCatalog": {
-    "@type": "OfferCatalog",
-    "name": "Agentic AI Infrastructure Consulting",
-    "itemListElement": [
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Agentic AI Architecture Review"
-        }
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Identity Platform Migration"
-        }
-      }
-    ]
-  }
-};
 ---
 
 <link rel="canonical" href={canonicalURL} />
@@ -105,4 +76,3 @@ const serviceSchema = {
 <!-- GEO / Agentic SEO Schema.org JSON-LD -->
 <script type="application/ld+json" set:html={JSON.stringify(baseSchema)} />
 {articleSchema && <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />}
-{Astro.url.pathname.startsWith("/services") && <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />}

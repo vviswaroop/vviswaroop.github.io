@@ -30,7 +30,7 @@ The trap is believing that any single one of these can solve the whole puzzle. A
 
 | Dimension | 1. Authz Engine (ReBAC / Zanzibar) | 2. Rules Engine (ABAC / Policy-as-Code) | 3. Database Scoping (Data Tier / RLS) |
 | :--- | :--- | :--- | :--- |
-| **Primary Question** | *"Does Subject $S$ have Relation $R$ to Object $O$?"* | *"Given this context payload, does policy evaluate to allow/deny?"* | *"Which 20 rows out of 500,000 can $S$ see, sorted by date?"* |
+| **Primary Question** | *"Does Subject S have Relation R to Object O?"* | *"Given this context payload, does policy evaluate to allow/deny?"* | *"Which 20 rows out of 500,000 can S see, sorted by date?"* |
 | **Data Structure** | Directed Graph / Sparse Relation Tuples | Abstract Syntax Trees (ASTs) & Booleans | B-Trees, Compound Indexes, Relational Tables |
 | **Evaluation Model** | Recursive graph traversal, set expansion | Pure functional in-memory evaluation | Relational Query Planner, Index Scans, Joins |
 | **Exemplars** | Google Zanzibar, Ory Keto, SpiceDB, OpenFGA | Open Policy Agent (OPA), AWS Cedar, CEL | Postgres RLS, Partitioned Schemas |
@@ -161,7 +161,7 @@ Evaluates ephemeral, coarse-grained perimeter conditions before hitting business
 - Is the caller attempting an admin operation from an unmanaged device?
 - Does the JWT carry the required OAuth2 scopes?
 
-**Latency:** $< 1$ms, zero database calls, evaluated in-memory at the gateway.
+**Latency:** under 1 ms, zero database calls, evaluated in-memory at the gateway.
 
 ---
 
@@ -180,7 +180,7 @@ For any point action (`PUT /documents/42`, `POST /transfers`):
 
 The idea isn't new. OPA's partial evaluation can compile a policy into a residual query you translate into SQL, and Oso's list filtering does the same for its policy language. The scope compiler borrows the idea and deliberately narrows it: it compiles only to coarse scopes (tenant and workspace IDs) and leaves fine-grained decisions to the ReBAC tier. The SQL stays simple and index-friendly, and the policy language never has to understand your schema.
 
-To solve the list dilemma without $N+1$ checks or giant `IN` clauses, mature architectures compile those coarse scopes into the query itself:
+To solve the list dilemma without N+1 checks or giant `IN` clauses, mature architectures compile those coarse scopes into the query itself:
 
 1. **Tenant Partitioning:** Hard boundary at `tenant_id` (always first in compound indexes).
 2. **Hierarchical Ancestor Tokens:** Rather than asking for millions of individual leaf object IDs, objects store a coarse ancestor boundary (e.g. `workspace_id` or `folder_path`). Resolving which workspaces the user can access is a cheap lookup against the ReBAC engine—dozens of IDs, not tens of thousands.
@@ -199,7 +199,7 @@ LIMIT 25;
 
 4. **Post-check the page, not the table:** Coarse scopes can over-include—say, a restricted folder inside a workspace the user belongs to. So the page is verified with one bulk call (SpiceDB `CheckBulkPermissions`, OpenFGA `BatchCheck`). Unlike Approach A, the database has already done the heavy filtering; the check only removes the rare exception, so a small over-fetch (25 rows for a page of 20) keeps pages full, and the rare short page simply fetches the next batch. The rule that matters: **the coarse scope may over-include, but must never under-include.** The post-check can only remove rows, never add them.
 
-Because a user belongs to dozens of workspaces rather than millions of documents, the parameter lists stay small ($< 50$), query plans stay in index range scans, and pagination is deterministic. Prefer keyset pagination (`WHERE (updated_at, id) < (:last_updated_at, :last_id)`) over deep `OFFSET`s. And treat totals as estimates (*"about 1,400 results"*), the way every major search product does.
+Because a user belongs to dozens of workspaces rather than millions of documents, the parameter lists stay small (under 50), query plans stay in index range scans, and pagination is deterministic. Prefer keyset pagination (`WHERE (updated_at, id) < (:last_updated_at, :last_id)`) over deep `OFFSET`s. And treat totals as estimates (*"about 1,400 results"*), the way every major search product does.
 
 ---
 
@@ -232,13 +232,7 @@ Each tier does only what it's good at—and none of them would survive doing the
 
 1. **Don't put timestamps, weather, or wallet balances into Zanzibar tuples.** Use ReBAC strictly for identity-to-resource topology; reach for caveats/conditions only for narrow guard rails.
 2. **Don't query foreign databases inside OPA rules.** Pass contextual data in the input payload, or evaluate policy at the boundary where data is already available.
-3. **Never separate your list queries from your authorization model.** If your authorization architecture cannot explain how a paginated table of 100,000 items is rendered in $< 50$ms, the architecture is incomplete.
+3. **Never separate your list queries from your authorization model.** If your authorization architecture cannot explain how a paginated table of 100,000 items is rendered in under 50 ms, the architecture is incomplete.
 4. **Treat database scoping as a first-class tier.** Use compiled query filters or RLS for bulk reads, and use ReBAC/ABAC engines for point reads and state mutations.
 5. **Coarse scopes may over-include, never under-include.** Post-check the page, not the table.
 6. **Design for revocation latency.** Consistency tokens on writes, event-driven cache invalidation, and a test for *"access removed → gone within seconds."*
-
----
-
-<p class="mt-8 border-t border-[var(--line)] pt-6 text-sm text-[var(--muted)]">
-  Designing authorization for a multi-tenant product, or migrating off a role column? I help teams untangle exactly this. <a href="/services/" class="text-link">Get in touch <span aria-hidden="true">→</span></a>
-</p>

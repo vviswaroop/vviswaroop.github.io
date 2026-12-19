@@ -1,6 +1,6 @@
-# Viswaroop Vadlamudi — A personal atlas
+# viswaroop.dev
 
-Personal portfolio and writing archive built with Astro and Tailwind CSS. The site connects engineering work, ongoing questions, and reading notes through a spatial homepage and architecture-led project pages.
+Personal site and writing archive, built with Astro and Tailwind CSS. The layout is quiet and text-led, with one animated WebGL artwork on the homepage (`src/lib/silk.ts`).
 
 ## Local development
 
@@ -18,17 +18,15 @@ npm run preview
 
 ## Content
 
-- `src/pages/index.astro`: personal atlas and connected entry points.
-- `src/pages/work.astro`: project diagrams, decisions, and the illustrative agent walkthrough.
-- `src/content/blog/`: original Markdown essays and reading notes.
-- `src/pages/about.astro`, `now.astro`, `services.astro`: biography, ongoing exploration, and consulting.
-- `src/styles/global.css`: shared visual system and responsive layouts.
-- `src/components/SystemPlate.astro`: accessible architecture diagrams.
+- `src/data/decisions.ts`: the decisions shown on the homepage and the work page. Set `taken` to `null` for an open question.
+- `src/content/blog/`: Markdown posts. A `description` in the front matter appears in post lists and link previews.
+- `src/pages/`: home, work, writing, about, now, and 404.
+- `src/lib/posts.ts`: post sorting, dates, reading time, topics, and related posts.
+- `src/styles/global.css`: colors, type, and layout, including dark mode.
+- `public/og.png`: the default image for shared links.
 
-Tag URLs normalize case. Reading time is calculated from article content. RSS is the subscription mechanism; no email addresses are collected. The agent walkthrough is a local simulation and creates no real infrastructure or credentials. Navigation uses standard document navigation, keeping the demo lifecycle predictable.
-
-Google Fonts are loaded with `display=swap` and local font fallbacks. No tracking was added.
+A topic appears as a filter once two posts use it. RSS is the only subscription option, and no email addresses are collected. The agent walkthrough is a simulation. Fonts are self-hosted, and there is no tracking.
 
 ## Publishing
 
-The existing GitHub Pages workflow is retained. This redesign was built locally; it has not been pushed or published. The canonical domain remains https://viswaroop.dev.
+Pushing to `main` deploys to https://viswaroop.dev through GitHub Pages.
