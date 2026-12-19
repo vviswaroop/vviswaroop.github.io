@@ -1,0 +1,8 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Fork from '../components/Fork.astro';
+---
+<Layout title="Page not found" description="This page doesn’t exist.">
+  <header class="wrap page-head"><h1>This road doesn’t go anywhere</h1><p>The page may have moved, or the link may be wrong. Try <a href="/work/">my work</a>, <a href="/blog/">my writing</a>, or <a href="/">the homepage</a>.</p></header>
+  <div class="wrap stack"><Fork options={['The page you asked for', 'One of the links above']} taken={1}/></div>
+</Layout>

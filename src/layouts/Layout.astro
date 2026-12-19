@@ -1,23 +1,39 @@
 ---
+import '@fontsource-variable/overpass/wght.css';
+import '@fontsource-variable/overpass/wght-italic.css';
+import '@fontsource-variable/overpass-mono/wght.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import SEO from '../components/SEO.astro';
-interface Props { title: string; description?: string; image?: string; article?: boolean; publishDate?: Date; author?: string; }
-const {title, description='Viswaroop Vadlamudi is a staff engineer who takes on problems that cross team boundaries and turns them into decisions teams can own.', image, article, publishDate, author} = Astro.props;
+interface Props { title: string; description?: string; image?: string; article?: boolean; publishDate?: Date; author?: string }
+const {
+  title,
+  description = 'Viswaroop Vadlamudi is a staff engineer who takes on problems that cross team boundaries and turns them into decisions teams can own.',
+  image = '/og.png', article, publishDate, author,
+} = Astro.props;
+const isHome = title === 'Home';
+const fullTitle = isHome ? 'Viswaroop Vadlamudi, staff engineer' : `${title} | Viswaroop Vadlamudi`;
 ---
 <!doctype html>
-<html lang="en" id="top">
+<html lang="en">
 <head>
-  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <meta name="description" content={description}/><meta name="theme-color" content="#eeeee7"/>
-  <title>{title === 'Home' ? 'Viswaroop Vadlamudi — A personal atlas' : `${title} | Viswaroop Vadlamudi`}</title>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="description" content={description}/>
+  {isHome
+    ? <meta name="theme-color" content="#ffd21f"/>
+    : <><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"/><meta name="theme-color" content="#16181b" media="(prefers-color-scheme: dark)"/></>}
+  <title>{fullTitle}</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
   <link rel="alternate" type="application/rss+xml" title="Viswaroop’s writing" href="/rss.xml"/>
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Barlow+Condensed:wght@500;600;700;800&family=Newsreader:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet"/>
-  <SEO title={title === 'Home' ? 'Viswaroop Vadlamudi — A personal atlas' : title} description={description} image={image} article={article} publishDate={publishDate} author={author}/>
+  <SEO title={isHome ? fullTitle : title} description={description} image={image} article={article} publishDate={publishDate} author={author}/>
 </head>
-<body><a href="#main" class="skip-link">Skip to content</a><div class="shell"><Header/><main id="main"><slot/></main><Footer/></div></body>
+<body class:list={{ home: isHome }}>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <Header/>
+  <main id="main"><slot/></main>
+  <Footer/>
+</body>
 </html>

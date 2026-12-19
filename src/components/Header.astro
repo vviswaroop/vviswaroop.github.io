@@ -1,9 +1,14 @@
 ---
-const path=Astro.url.pathname;
-const links=[{n:'00',name:'The map',url:'/'},{n:'01',name:'Work',url:'/work/'},{n:'02',name:'Writing',url:'/blog/'},{n:'03',name:'About',url:'/about/'},{n:'04',name:'Now',url:'/now/'}];
+const path = Astro.url.pathname;
+const links = [['Work', '/work/'], ['Writing', '/blog/'], ['About', '/about/'], ['Now', '/now/'], ['Consulting', '/services/']];
+const current = (url: string) => path.startsWith(url) || (url === '/blog/' && path.startsWith('/tags/'));
 ---
-<header class="masthead">
-<a class="wordmark" href="/" aria-label="Viswaroop Vadlamudi — home"><span class="monogram" aria-hidden="true">V/V</span><span>Viswaroop <br/>Vadlamudi<span class="brand-caption">Engineer. Reader.<br/>Work in progress.</span></span></a>
-<nav class="nav" aria-label="Main navigation">{links.map(link=><a href={link.url} aria-current={(link.url==='/'?path==='/':path.startsWith(link.url))?'page':undefined}><span class="nav-number">{link.n}</span>{link.name}<span class="nav-indicator" aria-hidden="true">↗</span></a>)}</nav>
-<div class="rail-bottom"><span class="rail-note">A personal atlas.<br/>Always being revised.</span><a href="mailto:hello@viswaroop.dev">Say hello ↗</a><a href="https://www.linkedin.com/in/viswaroopvadlamudi/">LinkedIn ↗</a><a href="https://github.com/vviswaroop">GitHub ↗</a></div>
+<header class="site-head">
+  <div class="wrap">
+    <a class="name" href="/" aria-current={path === '/' ? 'page' : undefined}>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 29V19L16 11V3M25 29V19L16 11" fill="none" stroke="currentColor" stroke-width="5"/></svg>
+      Viswaroop Vadlamudi
+    </a>
+    <nav aria-label="Main">{links.map(([name, url]) => <a href={url} aria-current={current(url) ? 'page' : undefined}>{name}</a>)}</nav>
+  </div>
 </header>
